@@ -4,7 +4,7 @@
 <sup>1</sup>The University of Tokyo · <sup>2</sup>Autodesk Research, Toronto
 
 [![Project Page](https://img.shields.io/badge/Project_Page-GitHub_Pages-1B4965)](https://yuhan-wu.xyz/PhysFauna/)
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF-1E6091)](docs/assets/PhyMo_paper.pdf)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-1E6091)](docs/assets/PhysFauna_paper.pdf)
 [![Model](https://img.shields.io/badge/HF_Model-Yoha2ol%2FPhysFauna-FFD21E)](https://huggingface.co/Yoha2ol/PhysFauna)
 [![Dataset](https://img.shields.io/badge/HF_Dataset-20%2C906_Clips_(23_Species)-128A70)](https://huggingface.co/datasets/Yoha2ol/PhysFauna)
 
@@ -106,7 +106,7 @@ Pass `--detector coco` to use the lightweight `torchvision` SSDLite detector ins
 ## Citation
 
 ```bibtex
-@article{physfauna2026,
+@article{wu2026physfauna,
   title   = {PhysFauna: World-Grounded 3D Quadruped Motion Across Species},
   author  = {Wu, Yuhan and Zhang, Jenmy},
   journal = {arXiv preprint},

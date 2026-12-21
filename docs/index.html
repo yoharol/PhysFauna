@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhyMo: 3D Animal Motion from 2D Keypoint Tracks</title>
-  <meta name="description" content="PhyMo reconstructs 3D quadruped motion in world coordinates using 2D keypoint tracks from monocular video and camera information. We study 23 species." />
-  <meta property="og:title" content="PhyMo: 3D Animal Motion from 2D Keypoint Tracks" />
-  <meta property="og:description" content="From tracked 2D landmarks and camera information to 3D quadruped motion in world coordinates across 23 species." />
+  <title>PhysFauna: World-Grounded 3D Quadruped Motion Across Species</title>
+  <meta name="description" content="PhysFauna reconstructs world-grounded 3D quadruped motion across 23 species from 2D keypoint tracks and camera information." />
+  <meta property="og:title" content="PhysFauna: World-Grounded 3D Quadruped Motion Across Species" />
+  <meta property="og:description" content="World-grounded 3D quadruped motion across 23 species from 2D keypoint tracks and camera information." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/videos/hero_teaser.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -23,7 +23,7 @@
       </div>
 
       <h1 class="title">
-        PhyMo: Physically Grounded 3D Animal Motion from 2D Keypoint Tracks
+        PhysFauna: World-Grounded 3D Quadruped Motion Across Species
       </h1>
 
       <div class="authors">
@@ -44,7 +44,7 @@
       </div>
 
       <div class="links">
-        <a class="btn btn-primary" href="assets/PhyMo_paper.pdf?v=tracks" target="_blank" rel="noopener">
+        <a class="btn btn-primary" href="assets/PhysFauna_paper.pdf" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
           Paper PDF
         </a>
@@ -64,7 +64,7 @@
 
       <div class="teaser-wrap">
         <p class="teaser-lead">
-          <strong>PhyMo</strong> starts with <strong>2D keypoint tracks</strong> from monocular video.
+          <strong>PhysFauna</strong> starts with <strong>2D keypoint tracks</strong> from monocular video.
           We use 17 landmarks per animal from Kirin’s AiM3D dataset. Given these tracks and camera parameters,
           our neural model reconstructs world-space 3D motion in <strong>3.1&nbsp;ms per clip</strong> (median on GPU).
         </p>
@@ -251,9 +251,9 @@
 
     <section id="method-compare" class="section">
       <div class="container">
-        <h2>Offline PhyMo vs. Real-Time Neural Models</h2>
+        <h2>Offline PhysFauna vs. Real-Time Neural Models</h2>
         <p class="sec-lead">
-          All three methods use the same 2D animal tracks. <strong>Offline PhyMo</strong> also uses background tracks to estimate camera motion.
+          All three methods use the same 2D animal tracks. <strong>Offline PhysFauna</strong> also uses background tracks to estimate camera motion.
           With tracks prepared, offline fitting takes about 55&nbsp;s per clip on CPU. Both neural models use
           camera rotations from the offline fit. Median GPU times are <strong>3.1&nbsp;ms</strong> for regression and
           <strong>31.1&nbsp;ms</strong> for best-of-four flow matching. These neural timings exclude 2D tracking and camera rotation estimation.
@@ -280,15 +280,17 @@
       <div class="container narrow">
         <h2>Abstract</h2>
         <p class="abstract-text">
-          A paw can move across the image because the animal takes a step, the camera pans, or both.
-          <strong>PhyMo</strong> starts with 2D animal keypoints tracked by an external system.
-          Our offline optimizer uses these tracks together with features tracked in the video background
-          to separate the animal’s motion from the camera’s. It fits a skeleton with constant bone lengths
-          and estimates when each foot touches the ground. Across 23 species, this produces 20,906 reconstructions
-          with quality scores. We combine these results with dog and horse motion capture to train neural models
-          that reconstruct 3D motion from keypoint tracks and camera parameters. In a controlled comparison on
-          side views of dog and horse motion capture, training on our reconstructions reduced 3D pose error by 50.5% relative
-          to training on Kirin’s 3D trajectories for the same clips.
+          Recovering world-grounded 3D quadruped motion from monocular video is a challenging and underconstrained problem.
+          Unlike human motion capture, limited public 3D quadruped mocap exists mostly for dogs and horses.
+          In our experiments, a model trained on these datasets alone struggles with some postures in the wild.
+          Monocular footage offers many more examples, but the same image motion can reflect animal travel or camera motion.
+          We introduce <strong>PhysFauna</strong>, a two-phase framework for recovering world-space 3D motion from 2D keypoint tracks and camera information.
+          An offline optimizer estimates camera motion, fits constant bone lengths, solves for rigid-body balance and contacts, and refines limb poses with inverse kinematics.
+          A shared skeleton and simplified dynamics model yield 20,906 quality-scored trajectories across 23 species.
+          We combine these trajectories with motion capture to train a Temporal Transformer, weighting supervision by reconstruction quality and augmenting camera estimates with noise.
+          The network predicts motion with constant bone lengths without species labels. On 584 paired wildlife clips we characterize paw motion without assuming known contacts.
+          On moving-camera renders of one held-out horse, our sequence model recovers relative foot configuration more accurately than two single-image systems and reduces pose error relative to the kinematic stage of PhysPony.
+          We demonstrate skinned mesh retargeting and physics-based tracking of the reconstructed motions.
         </p>
 
         <figure class="overview-fig">
@@ -357,8 +359,8 @@ python scripts/infer_video.py --input clip.mp4 --hf-repo Yoha2ol/PhysFauna --out
         <h2>BibTeX</h2>
         <div class="bib-box">
           <button id="copy-bib" class="mini-btn copy-btn" type="button">Copy</button>
-          <pre><code id="bib-code">@article{wu2026phymo,
-  title   = {PhyMo: Physically Grounded Monocular 3D Quadruped Motion Reconstruction Across Diverse Species},
+          <pre><code id="bib-code">@article{wu2026physfauna,
+  title   = {PhysFauna: World-Grounded 3D Quadruped Motion Across Species},
   author  = {Wu, Yuhan and Zhang, Jenmy},
   journal = {arXiv preprint},
   year    = {2026}
@@ -370,9 +372,9 @@ python scripts/infer_video.py --input clip.mp4 --hf-repo Yoha2ol/PhysFauna --out
 
   <footer>
     <div class="container footer-inner">
-      <span>PhyMo · The University of Tokyo &amp; Autodesk Research</span>
+      <span>PhysFauna · The University of Tokyo &amp; Autodesk Research</span>
       <div class="footer-links">
-        <a href="assets/PhyMo_paper.pdf?v=tracks" target="_blank" rel="noopener">Paper</a>
+        <a href="assets/PhysFauna_paper.pdf" target="_blank" rel="noopener">Paper</a>
         <a href="https://github.com/yoharol/PhysFauna" target="_blank" rel="noopener">GitHub</a>
         <a href="https://yuhan-wu.xyz/" target="_blank" rel="noopener">Yuhan Wu</a>
       </div>
