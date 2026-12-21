@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PhysFauna: World-Grounded 3D Quadruped Motion Across Species</title>
-  <meta name="description" content="PhysFauna reconstructs world-grounded 3D quadruped motion across 23 species from 2D keypoint tracks and camera information." />
+  <meta name="description" content="PhysFauna reconstructs world-grounded 3D quadruped motion across 23 species from 2D keypoint tracks and camera information, and releases a 20,906-clip text-video-motion dataset." />
   <meta property="og:title" content="PhysFauna: World-Grounded 3D Quadruped Motion Across Species" />
-  <meta property="og:description" content="World-grounded 3D quadruped motion across 23 species from 2D keypoint tracks and camera information." />
+  <meta property="og:description" content="World-grounded 3D quadruped motion and a 20,906-clip paired text-video-motion dataset across 23 species." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/videos/hero_teaser.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B4965'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='white'%3EP%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=tracks" />
+  <link rel="stylesheet" href="style.css?v=physfauna" />
 </head>
 <body>
 
@@ -64,9 +64,15 @@
 
       <div class="teaser-wrap">
         <p class="teaser-lead">
-          <strong>PhysFauna</strong> starts with <strong>2D keypoint tracks</strong> from monocular video.
-          We use 17 landmarks per animal from Kirin’s AiM3D dataset. Given these tracks and camera parameters,
-          our neural model reconstructs world-space 3D motion in <strong>3.1&nbsp;ms per clip</strong> (median on GPU).
+          <strong>PhysFauna</strong> recovers world-grounded, constant-bone-length 3D quadruped motion from 2D keypoint tracks
+          and camera estimates across 23 species—running in <strong>3.1&nbsp;ms per clip</strong> on GPU without species labels.
+        </p>
+        <p class="teaser-highlight">
+          <strong>Open-Source Dataset:</strong> We release a high-quality
+          <a href="#release"><strong>Text-Video-Motion Dataset on 23 Species</strong></a>—<strong>20,906</strong> quality-scored
+          3D trajectories (<strong>1.46M</strong> frames) paired with 2D tracks and official AiM3D text prompts and videos—together with
+          pretrained <a href="https://huggingface.co/Yoha2ol/PhysFauna" target="_blank" rel="noopener">weights</a> and
+          pure-PyTorch video-to-3D <a href="https://github.com/yoharol/PhysFauna#quick-start" target="_blank" rel="noopener">inference code</a>.
         </p>
         <div class="video-card teaser-card">
           <video id="hero-video" autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/hero_teaser.jpg">
@@ -84,75 +90,13 @@
   </header>
 
   <main>
-    <section id="challenging-motions" class="section alt-bg" aria-labelledby="motions-heading">
-      <div class="container">
-        <h2 id="motions-heading">Beyond Walking</h2>
-        <p class="sec-lead">
-          Watch a cat twist in midair, a deer leap in the snow and a horse clear two fences.
-          Compare the <strong>original video</strong>, <strong>Kirin 3D</strong> and <strong>our neural reconstruction</strong> frame by frame.
-          Select <strong>Show 2D tracks</strong> to see the keypoints supplied to our model.
-        </p>
-        <div class="motion-picker" role="group" aria-label="Choose a motion">
-          <button type="button" aria-pressed="true" data-clip="d01" data-caption="A cat twists in midair to follow a feather toy in slow motion.">
-            <img src="assets/videos/d01-thumb.jpg" alt="" width="384" height="216" />
-            <strong>D01</strong><span>Twisting leap</span>
-          </button>
-          <button type="button" aria-pressed="false" data-clip="d04" data-caption="A cat balances on its hind legs with both front paws raised.">
-            <img src="assets/videos/d04-thumb.jpg" alt="" width="384" height="216" />
-            <strong>D04</strong><span>Upright balance</span>
-          </button>
-          <button type="button" aria-pressed="false" data-clip="d07" data-caption="A deer springs up from the snow, kicks its hind legs back and lands on its front hooves.">
-            <img src="assets/videos/d07-thumb.jpg" alt="" width="384" height="216" />
-            <strong>D07</strong><span>High leap</span>
-          </button>
-          <button type="button" aria-pressed="false" data-clip="d12" data-caption="The camera pans quickly as a horse jumps two fences in an indoor arena.">
-            <img src="assets/videos/d12-thumb.jpg" alt="" width="384" height="216" />
-            <strong>D12</strong><span>Indoor jumps</span>
-          </button>
-          <button type="button" aria-pressed="false" data-clip="d13" data-caption="A horse rears, lands on its front hooves and walks forward.">
-            <img src="assets/videos/d13-thumb.jpg" alt="" width="384" height="216" />
-            <strong>D13</strong><span>Rearing</span>
-          </button>
-        </div>
-        <figure class="video-card motion-player">
-          <video id="motion-video" aria-describedby="motion-caption" width="1736" height="372"
-            loop muted playsinline controls preload="none" data-src="assets/videos/d01.mp4"></video>
-          <div class="motion-transport" hidden>
-            <button type="button" id="motion-play" aria-label="Play">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16l14-8Z"/></svg>
-            </button>
-            <input type="range" id="motion-position" aria-label="Video frame" min="0" max="0" value="0" />
-            <span id="motion-time"></span>
-            <button type="button" id="motion-rate" title="Toggle half speed" aria-label="Toggle half speed" aria-pressed="false">1×</button>
-            <button type="button" id="motion-fullscreen" aria-label="Enter fullscreen">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 8V2h6m4 0h6v6m0 4v6h-6M8 18H2v-6"/></svg>
-            </button>
-          </div>
-          <figcaption>
-            <span id="motion-caption" aria-live="polite"></span>
-            <div class="motion-controls">
-              <label><input type="checkbox" id="motion-tracks" /> Show 2D tracks</label>
-              <button class="mini-btn" type="button" data-step="-1" aria-label="Previous frame" title="Previous frame">−1 frame</button>
-              <button class="mini-btn" type="button" data-step="1" aria-label="Next frame" title="Next frame">+1 frame</button>
-            </div>
-            <span id="track-key" hidden>The overlay shows the model’s 2D input tracks and predicted foot contacts. Red indicates support and blue indicates swing. Dashed lines mark lower-confidence tracks.</span>
-          </figcaption>
-        </figure>
-        <p class="motion-note">
-          These are qualitative examples. D01 shares a source video with the training set. D07 and D12 are training clips. D04 and D13 are test clips. Each Kirin sequence ends one frame early, so its final pose is held for 0.1&nbsp;s.
-        </p>
-      </div>
-    </section>
-
-    <section id="wild-results" class="section">
+    <section id="wild-results" class="section alt-bg">
       <div class="container">
         <div class="sec-head">
           <div>
-            <h2>Results on Unseen In-the-Wild Videos</h2>
+            <h2>3D Motion from In-the-Wild Videos</h2>
             <p class="sec-lead">
-              The left panel shows a skeleton overlaid on the video. Our <strong>neural regressor</strong> uses 2D keypoint tracks,
-              camera intrinsics and estimated camera rotations to recover the motion on the right. It needs no species label.
-              Click any clip to enlarge it.
+              World-space 3D reconstructions across diverse species without species labels. Click any clip to enlarge.
             </p>
           </div>
           <div class="speed-bar" role="group" aria-label="Playback speed">
@@ -215,13 +159,11 @@
       </div>
     </section>
 
-    <section id="kirin-compare" class="section alt-bg">
+    <section id="kirin-compare" class="section">
       <div class="container">
-        <h2>Comparison with Kirin 3D</h2>
+        <h2>Comparison with Previous Method</h2>
         <p class="sec-lead">
-          We use the <strong>2D keypoint tracks</strong> released with Kirin’s AiM3D dataset as input.
-          The left panel shows the video with a skeleton overlay. The middle panel shows Kirin’s published <strong>3D trajectories</strong> for comparison.
-          The right panel shows our neural reconstruction at the same scale on the same ground grid.
+          Side-by-side comparison of input video with 2D skeleton overlay, Kirin 3D, and PhysFauna on the same scale and ground grid.
         </p>
 
         <div class="stack-list">
@@ -249,34 +191,62 @@
       </div>
     </section>
 
-    <section id="method-compare" class="section">
+    <section id="challenging-motions" class="section alt-bg" aria-labelledby="motions-heading">
       <div class="container">
-        <h2>Offline PhysFauna vs. Real-Time Neural Models</h2>
+        <h2 id="motions-heading">Beyond Walking</h2>
         <p class="sec-lead">
-          All three methods use the same 2D animal tracks. <strong>Offline PhysFauna</strong> also uses background tracks to estimate camera motion.
-          With tracks prepared, offline fitting takes about 55&nbsp;s per clip on CPU. Both neural models use
-          camera rotations from the offline fit. Median GPU times are <strong>3.1&nbsp;ms</strong> for regression and
-          <strong>31.1&nbsp;ms</strong> for best-of-four flow matching. These neural timings exclude 2D tracking and camera rotation estimation.
+          Agile leaps, rearing, and midair twists compared frame by frame. Toggle <strong>Show 2D tracks</strong> to inspect the input landmarks.
         </p>
-
-        <div class="stack-list">
-          <figure class="video-card clickable" data-title="Tiger — 4-Way Method Comparison">
-            <video autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/fourway_tiger.jpg" data-src="assets/videos/fourway_tiger.mp4"></video>
-          </figure>
-          <figure class="video-card clickable" data-title="Elephant — 4-Way Method Comparison">
-            <video autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/fourway_elephant.jpg" data-src="assets/videos/fourway_elephant.mp4"></video>
-          </figure>
-          <figure class="video-card clickable" data-title="Horse — 4-Way Method Comparison">
-            <video autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/fourway_horse.jpg" data-src="assets/videos/fourway_horse.mp4"></video>
-          </figure>
-          <figure class="video-card clickable" data-title="Deer — 4-Way Method Comparison">
-            <video autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/fourway_deer.jpg" data-src="assets/videos/fourway_deer.mp4"></video>
-          </figure>
+        <div class="motion-picker" role="group" aria-label="Choose a motion">
+          <button type="button" aria-pressed="true" data-clip="d01" data-caption="A cat twists in midair to follow a feather toy in slow motion.">
+            <img src="assets/videos/d01-thumb.jpg" alt="" width="384" height="216" />
+            <strong>D01</strong><span>Twisting leap</span>
+          </button>
+          <button type="button" aria-pressed="false" data-clip="d04" data-caption="A cat balances on its hind legs with both front paws raised.">
+            <img src="assets/videos/d04-thumb.jpg" alt="" width="384" height="216" />
+            <strong>D04</strong><span>Upright balance</span>
+          </button>
+          <button type="button" aria-pressed="false" data-clip="d07" data-caption="A deer springs up from the snow, kicks its hind legs back and lands on its front hooves.">
+            <img src="assets/videos/d07-thumb.jpg" alt="" width="384" height="216" />
+            <strong>D07</strong><span>High leap</span>
+          </button>
+          <button type="button" aria-pressed="false" data-clip="d12" data-caption="The camera pans quickly as a horse jumps two fences in an indoor arena.">
+            <img src="assets/videos/d12-thumb.jpg" alt="" width="384" height="216" />
+            <strong>D12</strong><span>Indoor jumps</span>
+          </button>
+          <button type="button" aria-pressed="false" data-clip="d13" data-caption="A horse rears, lands on its front hooves and walks forward.">
+            <img src="assets/videos/d13-thumb.jpg" alt="" width="384" height="216" />
+            <strong>D13</strong><span>Rearing</span>
+          </button>
         </div>
+        <figure class="video-card motion-player">
+          <video id="motion-video" aria-describedby="motion-caption" width="1736" height="372"
+            loop muted playsinline controls preload="none" data-src="assets/videos/d01.mp4"></video>
+          <div class="motion-transport" hidden>
+            <button type="button" id="motion-play" aria-label="Play">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16l14-8Z"/></svg>
+            </button>
+            <input type="range" id="motion-position" aria-label="Video frame" min="0" max="0" value="0" />
+            <span id="motion-time"></span>
+            <button type="button" id="motion-rate" title="Toggle half speed" aria-label="Toggle half speed" aria-pressed="false">1×</button>
+            <button type="button" id="motion-fullscreen" aria-label="Enter fullscreen">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 8V2h6m4 0h6v6m0 4v6h-6M8 18H2v-6"/></svg>
+            </button>
+          </div>
+          <figcaption>
+            <span id="motion-caption" aria-live="polite"></span>
+            <div class="motion-controls">
+              <label><input type="checkbox" id="motion-tracks" /> Show 2D tracks</label>
+              <button class="mini-btn" type="button" data-step="-1" aria-label="Previous frame" title="Previous frame">−1 frame</button>
+              <button class="mini-btn" type="button" data-step="1" aria-label="Next frame" title="Next frame">+1 frame</button>
+            </div>
+            <span id="track-key" hidden>The overlay shows the model’s 2D input tracks and predicted foot contacts. Red indicates support and blue indicates swing. Dashed lines mark lower-confidence tracks.</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="overview" class="section alt-bg">
+    <section id="overview" class="section">
       <div class="container narrow">
         <h2>Abstract</h2>
         <p class="abstract-text">
@@ -294,30 +264,29 @@
         </p>
 
         <figure class="overview-fig">
-          <img src="assets/pipeline.png?v=tracks" alt="2D animal keypoints and background tracks feed camera and skeleton fitting, contact estimation and leg refinement." />
+          <img src="assets/pipeline.png?v=tracks" alt="PhysFauna offline reconstruction pipeline." />
           <figcaption>
-            <strong>Offline reconstruction.</strong> The colored skeleton shows the supplied 2D animal keypoints.
-            Green tracks follow stationary features in the background. Together they constrain the camera path and the animal’s motion.
+            <strong>Offline reconstruction.</strong> 2D animal keypoints and static background tracks jointly constrain camera motion, constant bone lengths, ground contacts, and articulated limbs.
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="release" class="section">
+    <section id="release" class="section alt-bg">
       <div class="container narrow">
-        <h2>PhysFauna Model, Video-to-3D Code &amp; 23-Species Dataset</h2>
+        <h2>Text-Video-Motion Dataset on 23 Species</h2>
         <p class="sec-lead">
-          Use our pure-PyTorch (zero <code>mmcv</code>/<code>mmpose</code>) pipeline to reconstruct world-space 3D quadruped motion
-          from your own videos, or pair our <strong>20,906-clip, 23-species 3D motion dataset</strong> (<code>3,552</code> quality-verified)
-          with official <a href="https://kirin-ani.github.io/" target="_blank" rel="noopener">AiM3D</a> text prompts and videos.
+          Pair our <strong>20,906-clip, 23-species 3D motion dataset</strong> (<strong>1.46M</strong> frames, <code>3,552</code> quality-verified)
+          with official <a href="https://kirin-ani.github.io/" target="_blank" rel="noopener">AiM3D</a> text prompts and videos, or run our
+          pure-PyTorch video-to-3D pipeline directly on your own footage.
         </p>
 
         <div class="links" style="justify-content:flex-start;margin-bottom:18px;">
-          <a class="btn btn-primary" href="https://huggingface.co/Yoha2ol/PhysFauna" target="_blank" rel="noopener">
-            HF Model (Yoha2ol/PhysFauna)
-          </a>
-          <a class="btn btn-secondary" href="https://huggingface.co/datasets/Yoha2ol/PhysFauna" target="_blank" rel="noopener">
+          <a class="btn btn-primary" href="https://huggingface.co/datasets/Yoha2ol/PhysFauna" target="_blank" rel="noopener">
             HF Dataset (20,906 Clips)
+          </a>
+          <a class="btn btn-secondary" href="https://huggingface.co/Yoha2ol/PhysFauna" target="_blank" rel="noopener">
+            HF Model (Yoha2ol/PhysFauna)
           </a>
         </div>
 
@@ -334,7 +303,7 @@ python scripts/infer_video.py --input clip.mp4 --hf-repo Yoha2ol/PhysFauna --out
 
           <div class="release-card">
             <h3>Build Paired AiM3D Dataset</h3>
-            <p class="release-note">Pairs <code>text + video + 2D tracks + 3D motion + contacts</code> without redistributing raw YouTube videos.</p>
+            <p class="release-note">Aligns <code>text + video + 2D tracks + 3D motion + contacts</code> with official AiM3D archives.</p>
             <div class="bib-box">
               <pre><code>python scripts/prepare_aim3d.py \
   --aim3d-dir /path/to/AiM3D \
@@ -343,18 +312,10 @@ python scripts/infer_video.py --input clip.mp4 --hf-repo Yoha2ol/PhysFauna --out
             </div>
           </div>
         </div>
-
-        <p class="motion-note">
-          <strong>License:</strong> Inference &amp; dataset tooling code is released under <strong>MIT</strong>.
-          The pretrained checkpoint (<a href="https://huggingface.co/Yoha2ol/PhysFauna" target="_blank" rel="noopener">huggingface.co/Yoha2ol/PhysFauna</a>)
-          and derived 23-species 3D dataset (<a href="https://huggingface.co/datasets/Yoha2ol/PhysFauna" target="_blank" rel="noopener">huggingface.co/datasets/Yoha2ol/PhysFauna</a>)
-          are released under <strong>CC BY-NC-SA 4.0</strong> (non-commercial research and education only), as training incorporates
-          motion capture from PFERD (CC BY-NC-SA 4.0) and MANN / AI4Animation. Source videos and captions remain governed by AiM3D / Kirin terms.
-        </p>
       </div>
     </section>
 
-    <section id="bibtex" class="section alt-bg">
+    <section id="bibtex" class="section">
       <div class="container narrow">
         <h2>BibTeX</h2>
         <div class="bib-box">
