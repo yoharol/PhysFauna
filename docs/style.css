@@ -230,27 +230,7 @@ h2 {
   font-size: 0.98rem;
 }
 
-.sec-head .teaser-highlight {
-  margin: 0 auto 22px;
-  max-width: 820px;
-  padding: 12px 18px;
-  background: #f0f6fa;
-  border: 1px solid #cddce6;
-  border-left: 4px solid var(--accent);
-  border-radius: 8px;
-  color: var(--ink);
-  font-size: 0.96rem;
-  line-height: 1.55;
-  text-align: left;
-}
-
-.teaser-highlight a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.sec-lead {
+.sec-head .sec-lead {
   margin-bottom: 0;
 }
 
