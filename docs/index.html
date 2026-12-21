@@ -68,10 +68,10 @@
           and camera estimates across 23 species—running in <strong>3.1&nbsp;ms per clip</strong> on GPU without species labels.
         </p>
         <p class="teaser-highlight">
-          <strong>Open-Source Dataset:</strong> We release a high-quality
-          <a href="#release"><strong>Text-Video-Motion Dataset on 23 Species</strong></a>—<strong>20,906</strong> quality-scored
-          3D trajectories (<strong>1.46M</strong> frames) paired with 2D tracks and official AiM3D text prompts and videos—together with
-          pretrained <a href="https://huggingface.co/Yoha2ol/PhysFauna" target="_blank" rel="noopener">weights</a> and
+          We release a high-quality
+          <a href="https://yuhan-wu.xyz/PhysFauna/#release"><strong>Text-Video-Motion Dataset on 23 Species</strong></a>,
+          including <strong>20,906</strong> quality-scored 3D trajectories (<strong>~40.5 hours</strong>) paired with 2D tracks and official AiM3D text prompts and videos.
+          Together we release our pretrained <a href="https://huggingface.co/Yoha2ol/PhysFauna" target="_blank" rel="noopener">weights</a> and
           pure-PyTorch video-to-3D <a href="https://github.com/yoharol/PhysFauna#quick-start" target="_blank" rel="noopener">inference code</a>.
         </p>
         <div class="video-card teaser-card">
@@ -264,9 +264,9 @@
         </p>
 
         <figure class="overview-fig">
-          <img src="assets/pipeline.png?v=tracks" alt="PhysFauna offline reconstruction pipeline." />
+          <img src="assets/pipeline.png?v=physfauna" alt="PhysFauna two-phase pipeline overview." />
           <figcaption>
-            <strong>Offline reconstruction.</strong> 2D animal keypoints and static background tracks jointly constrain camera motion, constant bone lengths, ground contacts, and articulated limbs.
+            <strong>PhysFauna overview.</strong> Priors learned from dog and horse motion capture initialize and lightly regularize a four-stage offline optimizer that solves camera motion, constant bone lengths, balanced foot contacts, and coplanar limb poses across wildlife videos. After processing 20.9k video clips, we distill the resulting quality-scored trajectories together with motion capture into a feed-forward network for fast motion reconstruction without species labels.
           </figcaption>
         </figure>
       </div>
@@ -276,7 +276,7 @@
       <div class="container narrow">
         <h2>Text-Video-Motion Dataset on 23 Species</h2>
         <p class="sec-lead">
-          Pair our <strong>20,906-clip, 23-species 3D motion dataset</strong> (<strong>1.46M</strong> frames, <code>3,552</code> quality-verified)
+          Pair our <strong>20,906-clip, 23-species 3D motion dataset</strong> (<strong>~40.5 hours</strong> / <strong>1.46M</strong> frames, <code>3,552</code> quality-verified)
           with official <a href="https://kirin-ani.github.io/" target="_blank" rel="noopener">AiM3D</a> text prompts and videos, or run our
           pure-PyTorch video-to-3D pipeline directly on your own footage.
         </p>
