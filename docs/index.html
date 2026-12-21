@@ -48,13 +48,13 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
           Paper PDF
         </a>
-        <a class="btn btn-secondary" href="https://github.com/yoharol/PhyMo#release-roadmap" target="_blank" rel="noopener">
+        <a class="btn btn-secondary" href="https://github.com/yoharol/PhyMo#quick-start" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="13" y1="4" x2="11" y2="20"/></svg>
-          Code <span class="soon-tag">Soon</span>
+          Code
         </a>
-        <a class="btn btn-secondary" href="https://github.com/yoharol/PhyMo#release-roadmap" target="_blank" rel="noopener">
+        <a class="btn btn-secondary" href="#release">
           <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
-          23-Species Corpus <span class="soon-tag">Soon</span>
+          Model &amp; Dataset
         </a>
         <a class="btn btn-secondary" href="#bibtex">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H7zM13 7h4v4h-4z"/><path d="M7 11v2a3 3 0 0 1-3 3M17 11v2a3 3 0 0 1-3 3"/></svg>
@@ -301,7 +301,58 @@
       </div>
     </section>
 
-    <section id="bibtex" class="section">
+    <section id="release" class="section">
+      <div class="container narrow">
+        <h2>PhysFauna Model, Video-to-3D Code &amp; 23-Species Dataset</h2>
+        <p class="sec-lead">
+          Use our pure-PyTorch (zero <code>mmcv</code>/<code>mmpose</code>) pipeline to reconstruct world-space 3D quadruped motion
+          from your own videos, or pair our <strong>20,906-clip, 23-species 3D motion dataset</strong> (<code>3,552</code> quality-verified)
+          with official <a href="https://kirin-ani.github.io/" target="_blank" rel="noopener">AiM3D</a> text prompts and videos.
+        </p>
+
+        <div class="links" style="justify-content:flex-start;margin-bottom:18px;">
+          <a class="btn btn-primary" href="https://huggingface.co/Yoha2ol/PhysFauna" target="_blank" rel="noopener">
+            HF Model (Yoha2ol/PhysFauna)
+          </a>
+          <a class="btn btn-secondary" href="https://huggingface.co/datasets/Yoha2ol/PhysFauna" target="_blank" rel="noopener">
+            HF Dataset (20,906 Clips)
+          </a>
+        </div>
+
+        <div class="release-grid">
+          <div class="release-card">
+            <h3>Run on Your Own Video</h3>
+            <p class="release-note">GroundingDINO &rarr; pure-PyTorch ViTPose-H &rarr; raw KLT &rarr; PhysFauna (<code>14.8M</code> params).</p>
+            <div class="bib-box">
+              <pre><code>git clone --depth 1 https://github.com/yoharol/PhyMo.git
+cd PhyMo &amp;&amp; pip install -e ".[dino]"
+python scripts/infer_video.py --input clip.mp4 --hf-repo Yoha2ol/PhysFauna --output out.npz --save-preview</code></pre>
+            </div>
+          </div>
+
+          <div class="release-card">
+            <h3>Build Paired AiM3D Dataset</h3>
+            <p class="release-note">Pairs <code>text + video + 2D tracks + 3D motion + contacts</code> without redistributing raw YouTube videos.</p>
+            <div class="bib-box">
+              <pre><code>python scripts/prepare_aim3d.py \
+  --aim3d-dir /path/to/AiM3D \
+  --hf-dataset-repo Yoha2ol/PhysFauna \
+  --out-dir outputs/paired_aim3d</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <p class="motion-note">
+          <strong>License:</strong> Inference &amp; dataset tooling code is released under <strong>MIT</strong>.
+          The pretrained checkpoint (<a href="https://huggingface.co/Yoha2ol/PhysFauna" target="_blank" rel="noopener">huggingface.co/Yoha2ol/PhysFauna</a>)
+          and derived 23-species 3D dataset (<a href="https://huggingface.co/datasets/Yoha2ol/PhysFauna" target="_blank" rel="noopener">huggingface.co/datasets/Yoha2ol/PhysFauna</a>)
+          are released under <strong>CC BY-NC-SA 4.0</strong> (non-commercial research and education only), as training incorporates
+          motion capture from PFERD (CC BY-NC-SA 4.0) and MANN / AI4Animation. Source videos and captions remain governed by AiM3D / Kirin terms.
+        </p>
+      </div>
+    </section>
+
+    <section id="bibtex" class="section alt-bg">
       <div class="container narrow">
         <h2>BibTeX</h2>
         <div class="bib-box">

@@ -1,0 +1,21 @@
+# Local outputs, data, and model weights (host weights/datasets on Hugging Face)
+data/
+checkpoints/
+outputs/
+runs/
+*.pt
+*.pth
+*.safetensors
+*.tar.gz
+
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+*.log
